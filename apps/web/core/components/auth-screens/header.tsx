@@ -75,14 +75,14 @@ export function AuthHeaderBase(props: TAuthHeaderBase) {
       <div className="sticky top-0 flex w-full flex-shrink-0 items-center justify-between gap-6">
         <Link href="/" aria-label="Sportix" className={hideBrandOnDesktop ? "lg:hidden" : undefined}>
           <img
-            src="/sportix-logo-dark.svg"
+            src="/sportix-logo-dark.svg?v=2"
             alt="Sportix"
             width={111}
             height={23}
             className="h-5 w-auto dark:hidden"
           />
           <img
-            src="/sportix-logo-white.svg"
+            src="/sportix-logo-white.svg?v=2"
             alt=""
             width={111}
             height={23}

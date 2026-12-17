@@ -52,7 +52,7 @@ export function AuthBase({ authType }: AuthBaseProps) {
     <div className="sportix-auth relative grid min-h-screen w-full grid-cols-1 bg-[#F5F4F0] dark:bg-[#0D0D0C] lg:grid-cols-2">
       <aside className="relative hidden overflow-hidden bg-[#0A0A0A] p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <img
-          src="/login-banner.jpg"
+          src="/login-banner.jpg?v=2"
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
         />
@@ -61,7 +61,7 @@ export function AuthBase({ authType }: AuthBaseProps) {
         <div className="relative z-10 flex items-center">
           <Link href="/" aria-label="Sportix">
             <img
-              src="/sportix-logo-slogan-white.svg"
+              src="/sportix-logo-slogan-white.svg?v=2"
               alt="Sportix - Kết nối cộng đồng thể thao"
               width={180}
               height={58}
