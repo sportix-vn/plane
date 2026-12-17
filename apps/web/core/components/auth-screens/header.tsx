@@ -8,51 +8,51 @@ import React from "react";
 import { observer } from "mobx-react";
 import Link from "next/link";
 import { AUTH_TRACKER_ELEMENTS } from "@plane/constants";
-import { useTranslation } from "@plane/i18n";
-import { PlaneLockup } from "@plane/propel/icons";
 import { PageHead } from "@/components/core/page-title";
 import { EAuthModes } from "@/helpers/authentication.helper";
 import { useInstance } from "@/hooks/store/use-instance";
 
 const authContentMap = {
   [EAuthModes.SIGN_IN]: {
-    pageTitle: "Sign up",
-    text: "auth.common.new_to_plane",
-    linkText: "Sign up",
+    pageTitle: "Đăng nhập",
+    text: "Chưa có tài khoản?",
+    linkText: "Đăng ký",
     linkHref: "/sign-up",
   },
   [EAuthModes.SIGN_UP]: {
-    pageTitle: "Sign in",
-    text: "auth.common.already_have_an_account",
-    linkText: "Sign in",
+    pageTitle: "Đăng ký",
+    text: "Đã có tài khoản?",
+    linkText: "Đăng nhập",
     linkHref: "/sign-in",
   },
 };
 
 type AuthHeaderProps = {
   type: EAuthModes;
+  hideBrandOnDesktop?: boolean;
 };
 
-export const AuthHeader = observer(function AuthHeader({ type }: AuthHeaderProps) {
-  const { t } = useTranslation();
+export const AuthHeader = observer(function AuthHeader({ type, hideBrandOnDesktop = false }: AuthHeaderProps) {
   // store
   const { config } = useInstance();
   // derived values
   const enableSignUpConfig = config?.enable_signup ?? false;
+  const content = authContentMap[type];
 
   return (
     <AuthHeaderBase
-      pageTitle={t(authContentMap[type].pageTitle)}
+      pageTitle={content.pageTitle}
+      hideBrandOnDesktop={hideBrandOnDesktop}
       additionalAction={
         enableSignUpConfig && (
           <div className="flex flex-col items-end text-center text-13 font-medium text-tertiary sm:flex-row sm:items-center sm:gap-2">
-            <span className="text-body-sm-regular text-tertiary">{t(authContentMap[type].text)}</span>
+            <span className="text-body-sm-regular text-tertiary">{content.text}</span>
             <Link
               data-ph-element={AUTH_TRACKER_ELEMENTS.NAVIGATE_TO_SIGN_UP}
-              href={authContentMap[type].linkHref}
+              href={content.linkHref}
               className="text-body-sm-semibold text-accent-primary hover:underline"
             >
-              {t(authContentMap[type].linkText)}
+              {content.linkText}
             </Link>
           </div>
         )
@@ -64,16 +64,30 @@ export const AuthHeader = observer(function AuthHeader({ type }: AuthHeaderProps
 type TAuthHeaderBase = {
   pageTitle: string;
   additionalAction?: React.ReactNode;
+  hideBrandOnDesktop?: boolean;
 };
 
 export function AuthHeaderBase(props: TAuthHeaderBase) {
-  const { pageTitle, additionalAction } = props;
+  const { pageTitle, additionalAction, hideBrandOnDesktop = false } = props;
   return (
     <>
-      <PageHead title={pageTitle + " - Plane"} />
+      <PageHead title={pageTitle + " - Sportix"} />
       <div className="sticky top-0 flex w-full flex-shrink-0 items-center justify-between gap-6">
-        <Link href="/">
-          <PlaneLockup height={20} width={95} className="text-primary" />
+        <Link href="/" aria-label="Sportix" className={hideBrandOnDesktop ? "lg:hidden" : undefined}>
+          <img
+            src="/sportix-logo-dark.svg"
+            alt="Sportix"
+            width={111}
+            height={23}
+            className="h-5 w-auto dark:hidden"
+          />
+          <img
+            src="/sportix-logo-white.svg"
+            alt=""
+            width={111}
+            height={23}
+            className="hidden h-5 w-auto dark:block"
+          />
         </Link>
         {additionalAction}
       </div>

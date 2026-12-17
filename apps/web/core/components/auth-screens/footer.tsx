@@ -5,40 +5,27 @@
  */
 
 import React from "react";
-import { AccentureLogo, DolbyLogo, SonyLogo, ZerodhaLogo } from "@plane/propel/icons";
-
-const BRAND_LOGOS: {
-  id: string;
-  icon: React.ReactNode;
-}[] = [
-  {
-    id: "zerodha",
-    icon: <ZerodhaLogo className="h-7 w-24 text-[#387ED1]" />,
-  },
-  {
-    id: "sony",
-    icon: <SonyLogo className="h-7 w-16 dark:text-on-color" />,
-  },
-  {
-    id: "dolby",
-    icon: <DolbyLogo className="h-7 w-16 dark:text-on-color" />,
-  },
-  {
-    id: "accenture",
-    icon: <AccentureLogo className="h-7 w-24 dark:text-on-color" />,
-  },
-];
 
 export function AuthFooter() {
   return (
-    <div className="flex flex-col items-center gap-6">
-      <span className="text-13 whitespace-nowrap text-tertiary">Join 10,000+ teams building with Plane</span>
-      <div className="flex w-full flex-wrap items-center justify-center gap-x-10 gap-y-4">
-        {BRAND_LOGOS.map((brand) => (
-          <div className="flex h-7 flex-1 items-center justify-center" key={brand.id}>
-            {brand.icon}
-          </div>
-        ))}
+    <div className="flex flex-col items-center gap-3 text-center">
+      <span className="text-13 font-medium text-tertiary">Sportix · Kết nối cộng đồng thể thao</span>
+      <div className="flex items-center justify-center gap-6 text-13 text-tertiary">
+        <a
+          href="https://sportix.vn/dieu-khoan/chinh-sach-bao-mat"
+          className="transition-colors hover:text-primary"
+        >
+          Chính sách bảo mật
+        </a>
+        <a
+          href="https://sportix.vn/dieu-khoan/dieu-khoan-su-dung"
+          className="transition-colors hover:text-primary"
+        >
+          Điều khoản
+        </a>
+        <a href="https://sportix.vn/lien-he" className="transition-colors hover:text-primary">
+          Liên hệ
+        </a>
       </div>
     </div>
   );

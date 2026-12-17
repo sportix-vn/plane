@@ -1,0 +1,64 @@
+/* Sportix brand overrides scoped to the auth screens so the rest of Plane keeps its own theme. */
+.sportix-auth {
+  --bg-canvas: #f5f4f0;
+  --bg-surface-1: #ffffff;
+  --bg-surface-2: #faf9f6;
+  --bg-layer-1: #f5f4f0;
+  --bg-layer-2: #ffffff;
+  --bg-layer-1-hover: #eceae4;
+  --bg-layer-2-hover: #f5f4f0;
+  --bg-layer-transparent-hover: rgb(22 21 18 / 5%);
+  --bg-accent-primary: #161512;
+  --bg-accent-primary-hover: #0a0a0a;
+  --bg-accent-primary-active: #0a0a0a;
+  --bg-accent-subtle: #f5f4f0;
+  --bg-accent-subtle-hover: #e7e2da;
+  --bg-accent-subtle-active: #e7e2da;
+  --txt-primary: #161512;
+  --txt-secondary: #3f3c35;
+  --txt-tertiary: #656158;
+  --txt-placeholder: #656158;
+  --txt-disabled: #a39f95;
+  --txt-on-color: #ffffff;
+  --txt-accent-primary: #161512;
+  --txt-accent-secondary: #161512;
+  --txt-link-primary: #161512;
+  --border-subtle: #e7e2da;
+  --border-subtle-1: #e7e2da;
+  --border-strong: #d5cec2;
+  --border-strong-1: #d5cec2;
+  --border-accent-strong: #161512;
+  --border-accent-subtle: #d5cec2;
+}
+
+:where([data-theme*="dark"]) .sportix-auth {
+  --bg-canvas: #0d0d0c;
+  --bg-surface-1: #161614;
+  --bg-surface-2: #1c1c19;
+  --bg-layer-1: #0d0d0c;
+  --bg-layer-2: #161614;
+  --bg-layer-1-hover: #242420;
+  --bg-layer-2-hover: #222220;
+  --bg-layer-transparent-hover: rgb(255 255 255 / 6%);
+  --bg-accent-primary: #e5ff38;
+  --bg-accent-primary-hover: #d4ee2a;
+  --bg-accent-primary-active: #c2dc1e;
+  --bg-accent-subtle: #24241a;
+  --bg-accent-subtle-hover: #2e2e20;
+  --bg-accent-subtle-active: #383826;
+  --txt-primary: #f4f3ee;
+  --txt-secondary: #d1cdc2;
+  --txt-tertiary: #a39f95;
+  --txt-placeholder: #a39f95;
+  --txt-disabled: #656158;
+  --txt-on-color: #0a0a0a;
+  --txt-accent-primary: #e5ff38;
+  --txt-accent-secondary: #e5ff38;
+  --txt-link-primary: #e5ff38;
+  --border-subtle: rgb(255 255 255 / 8%);
+  --border-subtle-1: rgb(255 255 255 / 8%);
+  --border-strong: rgb(255 255 255 / 16%);
+  --border-strong-1: rgb(255 255 255 / 16%);
+  --border-accent-strong: #e5ff38;
+  --border-accent-subtle: #3a3a2a;
+}

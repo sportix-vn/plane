@@ -27,30 +27,30 @@ type TAuthHeader = {
 const Titles = {
   [EAuthModes.SIGN_IN]: {
     [EAuthSteps.EMAIL]: {
-      header: "Work in all dimensions.",
-      subHeader: "Welcome back to Plane.",
+      header: "Chào mừng trở lại!",
+      subHeader: "Đăng nhập để tiếp tục vào Sportix.",
     },
     [EAuthSteps.PASSWORD]: {
-      header: "Work in all dimensions.",
-      subHeader: "Welcome back to Plane.",
+      header: "Chào mừng trở lại!",
+      subHeader: "Đăng nhập để tiếp tục vào Sportix.",
     },
     [EAuthSteps.UNIQUE_CODE]: {
-      header: "Work in all dimensions.",
-      subHeader: "Welcome back to Plane.",
+      header: "Chào mừng trở lại!",
+      subHeader: "Đăng nhập để tiếp tục vào Sportix.",
     },
   },
   [EAuthModes.SIGN_UP]: {
     [EAuthSteps.EMAIL]: {
-      header: "Work in all dimensions.",
-      subHeader: "Create your Plane account.",
+      header: "Bắt đầu cùng Sportix",
+      subHeader: "Tạo tài khoản để tham gia không gian làm việc của đội ngũ.",
     },
     [EAuthSteps.PASSWORD]: {
-      header: "Work in all dimensions.",
-      subHeader: "Create your Plane account.",
+      header: "Bắt đầu cùng Sportix",
+      subHeader: "Tạo tài khoản để tham gia không gian làm việc của đội ngũ.",
     },
     [EAuthSteps.UNIQUE_CODE]: {
-      header: "Work in all dimensions.",
-      subHeader: "Create your Plane account.",
+      header: "Bắt đầu cùng Sportix",
+      subHeader: "Tạo tài khoản để tham gia không gian làm việc của đội ngũ.",
     },
   },
 };
@@ -89,8 +89,8 @@ export const AuthHeader = observer(function AuthHeader(props: TAuthHeader) {
         ),
         subHeader:
           mode == EAuthModes.SIGN_UP
-            ? "Create an account to start managing work with your team."
-            : "Log in to start managing work with your team.",
+            ? "Tạo tài khoản để bắt đầu làm việc cùng đội ngũ."
+            : "Đăng nhập để bắt đầu làm việc cùng đội ngũ.",
       };
     }
 

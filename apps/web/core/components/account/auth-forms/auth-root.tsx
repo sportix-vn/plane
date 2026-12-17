@@ -106,8 +106,8 @@ export const AuthRoot = observer(function AuthRoot(props: TAuthRoot) {
     return (
       <AuthContainer>
         <AuthHeaderBase
-          header="No authentication methods available"
-          subHeader="Please contact your administrator to enable authentication for your instance."
+          header="Chưa có phương thức đăng nhập khả dụng"
+          subHeader="Vui lòng liên hệ quản trị viên để bật xác thực cho Sportix workspace."
         />
       </AuthContainer>
     );
@@ -150,9 +150,5 @@ export const AuthRoot = observer(function AuthRoot(props: TAuthRoot) {
 });
 
 function AuthContainer({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="mt-10 flex w-full flex-grow flex-col items-center justify-center py-6">
-      <div className="relative flex w-full max-w-[22.5rem] flex-col gap-6">{children}</div>
-    </div>
-  );
+  return <div className="flex w-full flex-col gap-6">{children}</div>;
 }
